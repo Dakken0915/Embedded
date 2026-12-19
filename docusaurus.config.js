@@ -24,28 +24,24 @@ const config = {
     }],
   ],
   themeConfig: {
-    colorMode: { defaultMode: 'dark', disableSwitch: false, respectPrefersColorScheme: false },
+    colorMode: { defaultMode: 'light', disableSwitch: false, respectPrefersColorScheme: false },
     navbar: {
       title: '嵌入式技术知识库',
       logo: { alt: '嵌入式技术知识库', src: 'img/favicon.svg' },
       items: [
-        { to: '/docs/知识索引', label: '知识索引', position: 'left' },
+        { to: '/docs/知识索引', label: '知识索引', position: 'right' },
       ],
     },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ['bash'],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
-        { title: '导航', items: [
-          { label: '知识索引', to: '/docs/知识索引' },
-        ] },
-        { title: '资料', items: [
-          { label: 'C++ STL', to: '/docs/语言与构建/C++ STL' },
-        ] },
+        { label: '知识索引', to: '/docs/知识索引' },
+        { label: 'C++ STL', to: '/docs/编程语言/C++ STL' },
       ],
       copyright: `嵌入式技术知识库 · ${new Date().getFullYear()}`,
     },

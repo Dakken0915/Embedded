@@ -1,6 +1,6 @@
 ---
 title: STL 容器与算法
-slug: /语言与构建/C++ STL
+slug: /编程语言/C++ STL
 ---
 
 ------

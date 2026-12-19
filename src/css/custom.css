@@ -1,7 +1,543 @@
-:root { --atlas-ink: #111827; --atlas-muted: #637083; --atlas-line: #dfe6ec; --atlas-cyan: #0aa8b5; --atlas-lime: #9ab94c; --atlas-amber: #e79a35; --atlas-pink: #d56d82; }
-[data-theme='dark'] { --atlas-ink: #eef4f5; --atlas-muted: #a6b3b8; --atlas-line: #26363b; }
-* { box-sizing: border-box; }
-body { font-family: 'JetBrains Mono', 'Microsoft YaHei', 'Noto Sans CJK SC', monospace; letter-spacing: 0; }
-.navbar { border-bottom: 1px solid var(--atlas-line); box-shadow: none; background: var(--ifm-background-surface-color); }
-.navbar__title { letter-spacing: .04em; font-weight: 700; }
-.theme-doc-markdown img { max-width: 100%; }
+/* Shared colors and spacing keep navigation, documents and code in one palette. */
+:root {
+  --ifm-color-primary: #404040;
+  --ifm-color-primary-dark: #363636;
+  --ifm-color-primary-darker: #303030;
+  --ifm-color-primary-darkest: #242424;
+  --ifm-color-primary-light: #505050;
+  --ifm-color-primary-lighter: #585858;
+  --ifm-color-primary-lightest: #707070;
+  --ifm-color-emphasis-100: #f5f5f5;
+  --ifm-color-emphasis-200: #ebebeb;
+  --ifm-color-emphasis-300: #dedede;
+  --ifm-color-emphasis-400: #cccccc;
+  --ifm-color-emphasis-500: #a0a0a0;
+  --ifm-color-emphasis-600: #767676;
+  --ifm-color-emphasis-700: #606060;
+  --ifm-color-emphasis-800: #404040;
+  --ifm-color-emphasis-900: #242424;
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #303030;
+  --ifm-font-color-secondary: #707070;
+  --ifm-heading-color: #202020;
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --ifm-font-family-monospace: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.85;
+  --ifm-heading-font-weight: 600;
+  --ifm-heading-line-height: 1.45;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-padding-horizontal: 1.5rem;
+  --ifm-link-decoration: none;
+  --ifm-link-hover-decoration: none;
+  --ifm-menu-color: #606060;
+  --ifm-menu-color-background-active: #ececec;
+  --ifm-menu-color-background-hover: #f0f0f0;
+  --ifm-menu-link-padding-vertical: 0.45rem;
+  --ifm-menu-link-padding-horizontal: 0.75rem;
+  --ifm-code-font-size: 88%;
+  --ifm-code-border-radius: 0.5rem;
+  --ifm-code-background: #f1f1f1;
+  --ifm-global-radius: 0.5rem;
+  --ifm-global-shadow-lw: none;
+  --ifm-toc-border-color: #e6e6e6;
+  --ifm-table-border-color: #e6e6e6;
+  --ifm-table-stripe-background: #f8f8f8;
+  --ifm-blockquote-border-color: #cccccc;
+  --ifm-blockquote-color: #626262;
+  --ifm-footer-background-color: #fafafa;
+  --ifm-footer-color: #767676;
+  --ifm-footer-link-color: #626262;
+  --ifm-breadcrumb-size-multiplier: 0.85;
+  --kb-border: #e6e6e6;
+  --kb-muted: #767676;
+  --kb-sidebar-bg: #f8f8f8;
+  --kb-code-bg: #f5f5f5;
+  --kb-hover-bg: #f5f5f5;
+  --kb-scrollbar: #cccccc;
+  --kb-focus: #404040;
+  --kb-content-indent: 1.25rem;
+  --docusaurus-highlighted-code-line-bg: #00000008;
+}
+
+:root[data-theme='dark'] {
+  --ifm-color-primary: #d4d4d4;
+  --ifm-color-primary-dark: #bebebe;
+  --ifm-color-primary-darker: #b0b0b0;
+  --ifm-color-primary-darkest: #909090;
+  --ifm-color-primary-light: #e0e0e0;
+  --ifm-color-primary-lighter: #e8e8e8;
+  --ifm-color-primary-lightest: #f2f2f2;
+  --ifm-color-emphasis-100: #222222;
+  --ifm-color-emphasis-200: #2a2a2a;
+  --ifm-color-emphasis-300: #383838;
+  --ifm-color-emphasis-400: #505050;
+  --ifm-color-emphasis-500: #707070;
+  --ifm-color-emphasis-600: #a0a0a0;
+  --ifm-color-emphasis-700: #b4b4b4;
+  --ifm-color-emphasis-800: #d6d6d6;
+  --ifm-color-emphasis-900: #eeeeee;
+  --ifm-background-color: #181818;
+  --ifm-background-surface-color: #181818;
+  --ifm-font-color-base: #d6d6d6;
+  --ifm-font-color-secondary: #a8a8a8;
+  --ifm-heading-color: #eeeeee;
+  --ifm-menu-color: #b4b4b4;
+  --ifm-menu-color-background-active: #303030;
+  --ifm-menu-color-background-hover: #282828;
+  --ifm-code-background: #2a2a2a;
+  --ifm-toc-border-color: #333333;
+  --ifm-table-border-color: #333333;
+  --ifm-table-stripe-background: #202020;
+  --ifm-blockquote-border-color: #505050;
+  --ifm-blockquote-color: #b0b0b0;
+  --ifm-footer-background-color: #161616;
+  --ifm-footer-color: #a0a0a0;
+  --ifm-footer-link-color: #a8a8a8;
+  --kb-border: #333333;
+  --kb-muted: #a0a0a0;
+  --kb-sidebar-bg: #161616;
+  --kb-code-bg: #202020;
+  --kb-hover-bg: #262626;
+  --kb-scrollbar: #484848;
+  --kb-focus: #d4d4d4;
+  --docusaurus-highlighted-code-line-bg: #ffffff0c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ifm-menu-color-background-active);
+  color: var(--ifm-heading-color);
+}
+
+:focus-visible {
+  outline: 2px solid var(--kb-focus);
+  outline-offset: 3px;
+}
+
+/* A quiet header; the symbol and site name provide the visual anchor. */
+.navbar {
+  border-bottom: 1px solid var(--kb-border);
+  box-shadow: none;
+}
+
+.navbar__brand {
+  gap: 0.25rem;
+}
+
+.navbar__logo {
+  height: 2rem;
+}
+
+.navbar__title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.navbar__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navbar__item {
+  padding-inline: 0.85rem;
+}
+
+.navbar__toggle {
+  color: var(--ifm-font-color-secondary);
+}
+
+/* Navigation stays visually separate without a heavy panel or shadow. */
+.theme-doc-sidebar-container {
+  background: var(--kb-sidebar-bg);
+  border-right-color: var(--kb-border) !important;
+}
+
+.theme-doc-sidebar-menu {
+  padding-block: 0.7rem 2rem;
+  font-size: 0.875rem;
+}
+
+.theme-doc-sidebar-menu::before {
+  content: '文档目录';
+  display: block;
+  padding: 0.25rem 0.75rem 0.9rem;
+  color: var(--kb-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.menu__link {
+  border-radius: 0.375rem;
+  line-height: 1.6;
+  font-weight: 400;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+
+.menu__list-item-collapsible {
+  border-radius: 0.375rem;
+}
+
+.menu__list-item-collapsible .menu__link {
+  font-weight: 500;
+}
+
+.menu__list-item:not(:first-child) {
+  margin-top: 0.2rem;
+}
+
+.menu__list .menu__list {
+  margin-left: 0.85rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--kb-border);
+}
+
+.menu__caret::before,
+.menu__link--sublist-caret::after {
+  background-size: 1.05rem 1.05rem;
+  opacity: 0.55;
+}
+
+/* Document typography: comfortable line length and clear section rhythm. */
+.theme-doc-breadcrumbs {
+  margin-bottom: 1.75rem;
+}
+
+.breadcrumbs__link {
+  color: var(--kb-muted);
+  border-radius: 0.3rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--ifm-color-primary);
+  background: var(--ifm-menu-color-background-active);
+}
+
+.theme-doc-markdown h1 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+  letter-spacing: -0.025em;
+}
+
+.theme-doc-markdown h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--kb-border);
+  font-size: 1.4rem;
+  letter-spacing: -0.015em;
+}
+
+.theme-doc-markdown h3 {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+}
+
+.theme-doc-markdown h4 {
+  font-size: 1rem;
+}
+
+.theme-doc-markdown p,
+.theme-doc-markdown ul,
+.theme-doc-markdown ol {
+  margin-bottom: 1.2rem;
+}
+
+/* Headings share a left edge; content sits one small step to the right. */
+.theme-doc-markdown > :where(p, ul, ol, table, blockquote, pre, details,
+  .theme-code-block, .alert, .tabs-container) {
+  margin-inline-start: var(--kb-content-indent);
+}
+
+.theme-doc-markdown > :where(ul, ol) {
+  padding-inline-start: 1.35rem;
+}
+
+.theme-doc-markdown li + li {
+  margin-top: 0.35rem;
+}
+
+.theme-doc-markdown a:not(.hash-link) {
+  text-decoration: underline;
+  text-decoration-color: var(--ifm-color-primary-lightest);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.theme-doc-markdown a:not(.hash-link):hover {
+  text-decoration-color: currentColor;
+}
+
+.theme-doc-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 0.4rem;
+}
+
+.theme-doc-markdown blockquote {
+  padding: 0.8rem 1.1rem;
+  border-left-width: 3px;
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--kb-sidebar-bg);
+  font-size: 0.95rem;
+}
+
+.theme-doc-markdown blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.theme-doc-markdown code {
+  border: 0;
+  padding: 0.15rem 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.theme-code-block {
+  --prism-background-color: var(--kb-code-bg) !important;
+  border: 1px solid var(--kb-border);
+  box-shadow: none !important;
+}
+
+.theme-code-block pre {
+  background: var(--kb-code-bg) !important;
+  font-size: 0.825rem;
+  line-height: 1.75;
+}
+
+.theme-code-block pre code {
+  padding: 1rem 1.1rem;
+  overflow-wrap: normal;
+}
+
+.theme-code-block button svg {
+  color: var(--ifm-font-color-secondary);
+}
+
+.theme-doc-markdown table {
+  width: calc(100% - var(--kb-content-indent));
+  margin-block: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.theme-doc-markdown table th {
+  background: var(--kb-sidebar-bg);
+  font-weight: 600;
+}
+
+.theme-doc-markdown table th,
+.theme-doc-markdown table td {
+  padding: 0.7rem 0.9rem;
+}
+
+.theme-doc-markdown hr {
+  height: 1px;
+  margin-block: 2.5rem;
+  background: var(--kb-border);
+}
+
+.alert {
+  --ifm-alert-background-color: var(--kb-sidebar-bg);
+  --ifm-alert-background-color-highlight: var(--kb-hover-bg);
+  --ifm-alert-foreground-color: var(--ifm-font-color-base);
+  --ifm-alert-border-color: var(--kb-border);
+  --ifm-alert-shadow: none;
+}
+
+/* The on-page outline and previous/next links share the navigation palette. */
+.table-of-contents {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  border-left-color: var(--kb-border);
+}
+
+.table-of-contents::before {
+  content: '本页目录';
+  display: block;
+  margin-bottom: 0.75rem;
+  padding-inline: 0.5rem;
+  color: var(--ifm-heading-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.table-of-contents .table-of-contents::before {
+  content: none;
+}
+
+.table-of-contents__link {
+  color: var(--kb-muted);
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+}
+
+.pagination-nav {
+  margin-top: 3rem;
+  gap: 1rem;
+}
+
+.pagination-nav__link {
+  padding: 1rem 1.15rem;
+  border-color: var(--kb-border);
+  border-radius: 0.5rem;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.pagination-nav__link:hover {
+  background: var(--kb-hover-bg);
+}
+
+.pagination-nav__sublabel {
+  margin-bottom: 0.2rem;
+  color: var(--kb-muted);
+  font-size: 0.75rem;
+}
+
+.pagination-nav__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* The existing knowledge index doubles as the entry page. */
+.docs-doc-id-知识索引 .theme-doc-markdown > p:first-of-type {
+  max-width: 42rem;
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.95rem;
+}
+
+.docs-doc-id-知识索引 .theme-doc-markdown > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.docs-doc-id-知识索引 .theme-doc-markdown > ul > li {
+  margin: 0;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--kb-border);
+  font-size: 0.9rem;
+}
+
+.docs-doc-id-知识索引 .theme-doc-markdown > ul > li > a {
+  text-decoration: none;
+}
+
+.footer {
+  padding: 1.75rem 1.5rem;
+  border-top: 1px solid var(--kb-border);
+}
+
+.footer__links {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.footer__copyright {
+  color: var(--kb-muted);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 997px) {
+  :root {
+    --doc-sidebar-width: 276px;
+  }
+
+  .theme-doc-sidebar-container .menu {
+    padding: 1rem 0.85rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kb-scrollbar) transparent;
+  }
+
+  main .container {
+    max-width: 1240px;
+    padding: 2.5rem 2.75rem 3.5rem !important;
+  }
+
+  .theme-doc-toc-desktop {
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 996px) {
+  :root {
+    --ifm-navbar-height: 3.5rem;
+    --ifm-navbar-padding-horizontal: 1rem;
+  }
+
+  main .container {
+    padding: 1.5rem 1.25rem 2.5rem !important;
+  }
+
+  .navbar-sidebar {
+    background: var(--kb-sidebar-bg);
+  }
+
+  .theme-doc-toc-mobile {
+    margin-bottom: 1.5rem;
+    border-color: var(--kb-border);
+    border-radius: 0.4rem;
+    background: var(--kb-sidebar-bg);
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --kb-content-indent: 0.65rem;
+  }
+
+  .navbar__title {
+    font-size: 0.9rem;
+  }
+
+  .navbar__logo {
+    height: 1.8rem;
+  }
+
+  .theme-doc-markdown h2 {
+    margin-top: 2.1rem;
+    font-size: 1.25rem;
+  }
+
+  .docs-doc-id-知识索引 .theme-doc-markdown > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagination-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .menu__link,
+  .pagination-nav__link {
+    transition: none;
+  }
+}
